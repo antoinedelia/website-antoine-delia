@@ -3,11 +3,6 @@ output "s3_bucket_name" {
   value       = var.bucket_name
 }
 
-output "bucket_endpoint" {
-  description = "Bucket endpoint"
-  value       = aws_s3_bucket_website_configuration.site.website_endpoint
-}
-
 output "cloudfront_endpoint" {
   description = "Cloudfront endpoint"
   value       = aws_cloudfront_distribution.dist.domain_name
