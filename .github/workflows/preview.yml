@@ -1,0 +1,108 @@
+name: 'Preview'
+
+# Publishes each pull request to GitHub Pages, in its own folder of the gh-pages
+# branch, and removes it when the pull request is closed.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PREVIEW_DIR: pr-${{ github.event.number }}
+  SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  publish:
+    name: 'Publish preview'
+    # Pull requests from forks only get a read-only token
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+      url: ${{ steps.prepare.outputs.url }}
+
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v6
+        with:
+          path: source
+
+      - name: Checkout previews
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: previews
+
+      - name: Prepare preview
+        id: prepare
+        run: |
+          base="/${GITHUB_REPOSITORY#*/}/$PREVIEW_DIR"
+          echo "url=https://${GITHUB_REPOSITORY_OWNER}.github.io$base/" >> "$GITHUB_OUTPUT"
+
+          rm -rf "previews/$PREVIEW_DIR"
+          cp -r source/web "previews/$PREVIEW_DIR"
+          cd "previews/$PREVIEW_DIR"
+
+          # Keep previews out of search engines
+          sed -i 's#<meta charset="utf-8">#&<meta name="robots" content="noindex">#' ./*.html
+          # The preview is not at the root of the domain: adapt absolute paths
+          sed -i -E "s#(href|src|srcset)=\"/([^/])#\1=\"$base/\2#g; s#href=\"/\"#href=\"$base/\"#g" ./*.html
+          echo "$SHA" > preview-version.txt
+
+      - name: Publish
+        working-directory: ./previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Preview #${{ github.event.number }} at $SHA"
+          # Another pull request may publish at the same time
+          for attempt in 1 2 3 4 5; do
+            git push origin gh-pages && exit 0
+            git pull --rebase origin gh-pages
+          done
+          exit 1
+
+      - name: Wait until the preview is online
+        env:
+          URL: ${{ steps.prepare.outputs.url }}
+        run: |
+          for attempt in $(seq 60); do
+            if [ "$(curl -sf "${URL}preview-version.txt?$attempt")" = "$SHA" ]; then
+              echo "Preview: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The preview was pushed but is not online after 5 minutes"
+          exit 1
+
+  remove:
+    name: 'Remove preview'
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout previews
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+
+      - name: Remove preview
+        run: |
+          [ -d "$PREVIEW_DIR" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -rq "$PREVIEW_DIR"
+          git commit -m "Remove preview #${{ github.event.number }}"
+          for attempt in 1 2 3 4 5; do
+            git push origin gh-pages && exit 0
+            git pull --rebase origin gh-pages
+          done
+          exit 1
