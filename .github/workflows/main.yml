@@ -104,8 +104,22 @@ jobs:
 
       - name: Deploy to S3
         working-directory: ./web
+        env:
+          BUCKET: s3://${{ secrets.AWS_S3_BUCKET }}
         run: |
-          aws s3 sync . s3://${{ secrets.AWS_S3_BUCKET }} --delete
+          # File names are not versioned, so keep browser cache times moderate.
+          # Assets go first so new pages never reference missing files.
+          aws s3 sync . "$BUCKET" \
+            --exclude "*.html" --exclude "*.pdf" --exclude "*.css" --exclude "*.js" \
+            --cache-control "public, max-age=604800"
+          aws s3 sync . "$BUCKET" \
+            --exclude "*" --include "*.css" --include "*.js" \
+            --cache-control "public, max-age=3600"
+          aws s3 sync . "$BUCKET" \
+            --exclude "*" --include "*.html" --include "*.pdf" \
+            --cache-control "no-cache"
+          # Everything is uploaded by now: this only removes deleted files.
+          aws s3 sync . "$BUCKET" --delete --size-only
 
       - name: Invalidate CloudFront Distribution
         run: |

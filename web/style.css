@@ -6656,8 +6656,8 @@ body {
 
 #nighthawks-bg {
     background-image: url('img/uploads/nighthawks.jpg');
-
-    @supports (background-image: url('img/uploads/nighthawks.webp')) {
-        background-image: url('img/uploads/nighthawks.webp');
-    }
+    background-image: image-set(
+        url('img/uploads/nighthawks.avif') type('image/avif'),
+        url('img/uploads/nighthawks.webp') type('image/webp'),
+        url('img/uploads/nighthawks.jpg') type('image/jpeg'));
 }
