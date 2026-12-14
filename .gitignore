@@ -1,1 +1,8 @@
 *.Identifier
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
