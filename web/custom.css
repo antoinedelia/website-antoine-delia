@@ -2,3 +2,8 @@
     text-align: justify;
     text-align-last: left;
 }
+
+/* The home page has no sidebar button, so the menu button takes its place */
+.home .nav-wrap .btn-mobile-nav {
+    right: 0;
+}
