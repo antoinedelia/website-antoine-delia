@@ -7,3 +7,8 @@
 .home .nav-wrap .btn-mobile-nav {
     right: 0;
 }
+
+/* Contact links otherwise look like plain text */
+.contact-info .contact-list a {
+    text-decoration: underline;
+}
