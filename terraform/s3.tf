@@ -2,15 +2,6 @@ resource "aws_s3_bucket" "site" {
   bucket = var.bucket_name
 }
 
-# No longer used by CloudFront, and unreachable now that the bucket is private.
-# Kept for one release so that switching back stays a simple revert.
-resource "aws_s3_bucket_website_configuration" "site" {
-  bucket = aws_s3_bucket.site.id
-  index_document {
-    suffix = "index.html"
-  }
-}
-
 resource "aws_s3_bucket_ownership_controls" "site" {
   bucket = aws_s3_bucket.site.id
   rule {
