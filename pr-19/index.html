@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8"><meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Antoine Delia - Cloud Automation &amp; DevOps Lead</title>
+    <meta name="description" content="Antoine Delia, Cloud Automation &amp; DevOps Lead chez Airbus à Toulouse. Découvrez mon parcours, mes compétences AWS, Python et Terraform, et mes réalisations.">
+    <link rel="canonical" href="https://antoinedelia.fr/">
+    <meta name="theme-color" content="#b9d8f0">
+
+    <!-- Social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:url" content="https://antoinedelia.fr/">
+    <meta property="og:title" content="Antoine Delia - Cloud Automation &amp; DevOps Lead">
+    <meta property="og:description" content="Antoine Delia, Cloud Automation &amp; DevOps Lead chez Airbus à Toulouse. Découvrez mon parcours, mes compétences AWS, Python et Terraform, et mes réalisations.">
+    <meta property="og:image" content="https://antoinedelia.fr/img/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Antoine Delia au-dessus des nuages">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#about" data-i18n="skip">Aller au contenu</a>
+
+    <!-- The 3D sky, drawn by js/scene.js. Purely decorative. -->
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <header class="top">
+        <a class="logo" href="#home">Antoine Delia</a>
+        <nav id="nav" aria-label="Navigation principale" data-i18n-label="nav.label">
+            <a href="#about" data-i18n="nav.about">À propos</a>
+            <a href="#experience" data-i18n="nav.experience">Expériences</a>
+            <a href="#interests" data-i18n="nav.interests">Loisirs</a>
+            <a href="https://cloud.antoinedelia.fr">Blog</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Langue" data-i18n-label="lang.label">
+            <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </header>
+
+    <main>
+        <section id="home" class="hero" data-phase="0">
+            <div class="hero-text">
+                <p class="hello" data-i18n="hero.hello">Bonjour, je suis</p>
+                <h1>Antoine Delia</h1>
+                <p class="role">Cloud Automation &amp; DevOps Lead @&nbsp;Airbus</p>
+                <!-- Only in the printed résumé -->
+                <p class="cv-contact">antoinedelia.fr · linkedin.com/in/antoinedelia · github.com/antoinedelia · Toulouse, France</p>
+                <p class="pitch" data-i18n="hero.pitch">Je construis l'automatisation cloud sur laquelle les équipes s'appuient pour livrer.</p>
+                <p class="actions">
+                    <a class="btn" href="https://fr.linkedin.com/in/antoinedelia" target="_blank" rel="noopener" data-i18n="cta.linkedin">Me contacter sur LinkedIn</a>
+                    <button class="btn ghost" type="button" data-print data-i18n="cta.cv">Télécharger mon CV</button>
+                </p>
+            </div>
+            <img class="portrait" src="img/uploads/Antoine_Delia_cutout.webp" width="825" height="929" alt="Portrait d'Antoine Delia" data-i18n-alt="hero.alt" fetchpriority="high">
+        </section>
+
+        <section id="about" class="about wrap" data-phase="1">
+            <h2 data-i18n="about.title">Je transforme l'automatisation cloud en standard que les équipes adoptent.</h2>
+            <div class="intro">
+                <p data-i18n="about.p1">J'aide les entreprises à faire du cloud un levier&nbsp;: des infrastructures automatisées, plus fiables et moins coûteuses, qui rendent du temps aux équipes.</p>
+                <p data-i18n="about.p2">Chez Airbus, je fais le lien entre les besoins métier et l'exécution technique, de la stratégie à la mise en production. En <span id="years">8</span>&nbsp;ans, du conseil au grand groupe, j'ai appris à livrer vite des solutions qui durent.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="skills wrap" data-phase="1">
+            <h2 data-i18n="skills.title">Compétences</h2>
+            <ul>
+                    <li class="ai" style="--i:0">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg>
+                        <h3 data-i18n="skills.ai.name">IA avec Claude Code</h3>
+                        <p data-i18n="skills.ai">Des agents qui écrivent, relisent et automatisent avec moi&nbsp;: je les intègre à ma façon de construire et d'outiller les équipes.</p>
+                        <p class="level" data-l="3"><span data-i18n="level.3">Au quotidien</span></p>
+                    </li>
+                    <li style="--i:1">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.3 8.6 5.2 5.2 0 0 1 17.5 19Z"/></svg>
+                        <h3>AWS</h3>
+                        <p data-i18n="skills.aws">Lambda, ECS, RDS, VPC, API Gateway, Step Functions</p>
+                        <p class="level" data-l="3"><span data-i18n="level.3">Au quotidien</span></p>
+                    </li>
+                    <li style="--i:2">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>
+                        <h3>Python</h3>
+                        <p data-i18n="skills.python">Outils, automatisation, tests</p>
+                        <p class="level" data-l="3"><span data-i18n="level.3">Au quotidien</span></p>
+                    </li>
+                    <li style="--i:3">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></svg>
+                        <h3>Terraform</h3>
+                        <p data-i18n="skills.terraform">Avec Serverless Framework et CloudFormation</p>
+                        <p class="level" data-l="3"><span data-i18n="level.3">Au quotidien</span></p>
+                    </li>
+                    <li style="--i:4">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6v4H2zM9 15h6v4H9zM16 5h6v4h-6z"/><path d="M5 9v3h7v3M12 12h7V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        <h3>CI/CD</h3>
+                        <p data-i18n="skills.cicd">GitHub Actions, Jenkins</p>
+                        <p class="level" data-l="2"><span data-i18n="level.2">Régulièrement</span></p>
+                    </li>
+                    <li style="--i:5">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>
+                        <h3>Docker</h3>
+                        <p data-i18n="skills.docker">Conteneurisation des applications</p>
+                        <p class="level" data-l="2"><span data-i18n="level.2">Régulièrement</span></p>
+                    </li>
+                    <li style="--i:6">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg>
+                        <h3>Kubernetes</h3>
+                        <p data-i18n="skills.k8s">Les bases, et l'envie d'aller plus loin</p>
+                        <p class="level" data-l="1"><span data-i18n="level.1">Notions</span></p>
+                    </li>
+            </ul>
+        </section>
+
+        <!-- Opaque bands: the day turns to night behind them -->
+        <div class="band work">
+            <section id="experience" class="wrap">
+                <h2 data-i18n="xp.title">Expériences</h2>
+                <ol class="rows">
+                    <li class="job">
+                        <div class="who">
+                            <p class="when" data-i18n="xp.airbus.when">Depuis 2023</p>
+                            <h3>Airbus</h3>
+                            <p class="what">Cloud Automation &amp; DevOps Lead</p>
+                        </div>
+                        <div>
+                            <p class="impact" data-i18n="xp.airbus.impact">J'ai fait de l'automatisation un standard de la division Connectivity.</p>
+                            <dl class="wins">
+                                <div><dd data-i18n="xp.airbus.v1">1&nbsp;270</dd><dt data-i18n="xp.airbus.k1">équipements réseau aux certificats renouvelés automatiquement</dt></div>
+                                <div><dd data-i18n="xp.airbus.v2">~128&nbsp;k€</dd><dt data-i18n="xp.airbus.k2">économisés par an&nbsp;: 160 jours de travail manuel en moins</dt></div>
+                                <div><dd data-i18n="xp.airbus.v3">−60&nbsp;%</dd><dt data-i18n="xp.airbus.k3">de coûts sur le cluster Kubernetes, sans support étendu AWS</dt></div>
+                            </dl>
+                            <ul>
+                                <li data-i18n="xp.airbus.1">Mise en place de l'organisation Automation de la division Connectivity&nbsp;: périmètre, processus et standards techniques.</li>
+                                <li data-i18n="xp.airbus.2">Renouvellement des certificats de 1&nbsp;270 équipements réseau automatisé&nbsp;: 160 jours de tâches manuelles supprimés chaque année, soit environ 128&nbsp;k€ économisés.</li>
+                                <li data-i18n="xp.airbus.3">Un workflow critique repensé en architecture asynchrone&nbsp;: un système plus résilient, et 98&nbsp;% d'incidents en moins depuis.</li>
+                                <li data-i18n="xp.airbus.4">Des coûts cloud réduits sans compromis&nbsp;: −60&nbsp;% sur un cluster Kubernetes mis à jour, −96&nbsp;% sur les bases RDS.</li>
+                                <li data-i18n="xp.airbus.5">Une plateforme NetBox (ECS, RDS, Redis) devenue la source de vérité du réseau, et des pipelines CI/CD réutilisables adoptées par plusieurs équipes.</li>
+                                <li data-i18n="xp.airbus.6">Référent technique de l'équipe sur l'automatisation, l'IA agentique et l'infrastructure cloud.</li>
+                            </ul>
+                            <p class="tags">AWS · Terraform · Kubernetes · Python · CI/CD</p>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="who">
+                            <p class="when">2019 - 2023</p>
+                            <h3>Technofy</h3>
+                            <p class="what">Cloud Engineer</p>
+                        </div>
+                        <div>
+                            <p class="impact" data-i18n="xp.technofy.impact">J'ai construit des outils que des centaines de personnes utilisent chaque jour.</p>
+                            <dl class="wins">
+                                <div><dd>600+</dd><dt data-i18n="xp.technofy.k1">utilisateurs quotidiens d'un site interne</dt></div>
+                                <div><dd data-i18n="xp.technofy.v2">−80&nbsp;%</dd><dt data-i18n="xp.technofy.k2">de temps pour trouver une information réseau</dt></div>
+                                <div><dd>3</dd><dt data-i18n="xp.technofy.k3">certifications AWS obtenues</dt></div>
+                            </dl>
+                            <ul>
+                                <li data-i18n="xp.technofy.1">Un site interne qui expose les informations IP de l'entreprise&nbsp;: 80&nbsp;% de temps gagné, plus de 600 utilisateurs chaque jour.</li>
+                                <li data-i18n="xp.technofy.2">Un outil Python en ligne de commande pour HashiCorp Vault, qui réduit les erreurs manuelles sur les secrets.</li>
+                                <li data-i18n="xp.technofy.3">L'authentification OAuth 2.0 de l'API principale, pour un accès plus sûr aux API sécurisées.</li>
+                                <li data-i18n="xp.technofy.4">Un webinar public sur le serverless et un AWS Immersion Day animés.</li>
+                            </ul>
+                            <p class="tags">AWS · Serverless · Python · Vault · Terraform</p>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="who">
+                            <p class="when">2018 - 2019</p>
+                            <h3>Slow Sense</h3>
+                            <p class="what" data-i18n="xp.slow.what">Développeur junior</p>
+                        </div>
+                        <div>
+                            <p class="impact" data-i18n="xp.slow.impact">J'ai mené la refonte complète d'une application métier, dès mon premier poste.</p>
+                            <ul>
+                                <li data-i18n="xp.slow.1">Un extranet ASP reconstruit en Angular 8 et ASP.NET Web API, avec Material Design.</li>
+                                <li data-i18n="xp.slow.2">Un service d'authentification ASP.NET Core basé sur le standard JWT.</li>
+                                <li data-i18n="xp.slow.3">Documentation et formations pour accompagner les utilisateurs.</li>
+                            </ul>
+                            <p class="tags">Angular · ASP.NET · JWT</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="education" class="wrap">
+                <h2 data-i18n="edu.title">Formation et réalisations</h2>
+                <ul class="rows">
+                    <li><p class="when">2021</p><h3 data-i18n="edu.immersion">Animation d'un AWS Immersion Day</h3><p data-i18n="edu.immersion.d">Un atelier sur les principes généraux d'AWS.</p></li>
+                    <li><p class="when">2020</p><h3 data-i18n="edu.webinar">Webinar sur le serverless dans AWS</h3><p><a href="https://youtu.be/nCGTWbUsfN4" target="_blank" rel="noopener" data-i18n="edu.webinar.d">Voir la vidéo sur YouTube</a></p></li>
+                    <li><p class="when">2019 - 2020</p><h3 data-i18n="edu.certs">Trois certifications AWS</h3><p>Solutions Architect Associate, Developer Associate, Cloud Practitioner</p></li>
+                    <li><p class="when">2013 - 2018</p><h3 data-i18n="edu.degree">Diplôme d'ingénieur en développement logiciel</h3><p>CESI, Toulouse</p></li>
+                    <li><p class="when">2017</p><h3>TOEIC 965/990</h3><p data-i18n="edu.toeic.d">Certificat Or</p></li>
+                    <li><p class="when">2016 - 2017</p><h3>Drinking Games</h3><p><span data-i18n="edu.app.d">Une application Android téléchargée plus de 20&nbsp;000 fois.</span> <a href="https://play.google.com/store/apps/details?id=com.antoinedelia.lebarbu_versionalcool" target="_blank" rel="noopener" data-i18n="edu.app.link">Voir sur le Play Store</a></p></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="band fun">
+            <section id="interests" class="wrap">
+                <h2 data-i18n="fun.title">Loisirs</h2>
+                <div class="hobbies">
+                    <article class="hobby">
+                        <div class="visual run">
+                            <p class="distance"><span data-i18n="run.distance">2 × 42,195</span> km</p>
+                            <div class="race" aria-hidden="true">
+                                <div class="lane" style="--o:0"><i></i></div>
+                                <div class="lane" style="--o:1"><i></i></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="run.title">Course à pied</h3>
+                        <p data-i18n="run.text">Deux marathons terminés. La même règle qu'en production&nbsp;: la préparation fait la différence au trentième kilomètre.</p>
+                    </article>
+
+                    <article class="hobby">
+                        <div class="visual">
+                            <svg class="cave" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Un petit personnage masqué se repose sur un banc, dans une grotte" data-i18n-label="games.alt">
+                                <defs>
+                                    <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1538"/><stop offset=".62" stop-color="#35609a"/><stop offset="1" stop-color="#15275a"/></linearGradient>
+                                    <radialGradient id="gl"><stop offset="0" stop-color="#f2fbff" stop-opacity=".95"/><stop offset=".25" stop-color="#bfe4ff" stop-opacity=".45"/><stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/></radialGradient>
+                                    <linearGradient id="rd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2412e"/><stop offset="1" stop-color="#8f1c22"/></linearGradient>
+                                    <clipPath id="mouth"><rect width="640" height="480" rx="48"/></clipPath>
+                                </defs>
+                                    <g clip-path="url(#mouth)">
+                                        <rect width="640" height="480" fill="url(#cv)"/>
+                                        <!-- far pillars -->
+                                        <path d="M96 480C112 380 100 250 84 120L60 0H190C176 120 168 260 186 480ZM420 480C434 350 426 200 408 60L400 0H470C462 130 462 320 480 480Z" fill="#21407a"/>
+                                        <path d="M236 480C246 400 244 330 238 250C252 300 258 400 272 480ZM540 480C552 380 560 240 552 130L640 60V480Z" fill="#1a3166"/>
+                                        <circle class="halo" cx="206" cy="176" r="190" fill="url(#gl)"/>
+                                        <!-- stalactites -->
+                                        <path d="M0 0H640V96C616 92 610 150 600 190C592 140 580 104 556 92C540 84 530 118 522 150C512 108 500 70 470 62C440 54 420 70 408 104C398 70 380 46 340 44C300 42 290 62 280 98C270 66 250 58 220 66C190 74 178 108 170 160C160 118 148 104 128 112C100 122 92 170 84 220C74 170 50 150 0 160Z" fill="#0a102c"/>
+                                        <!-- silk -->
+                                        <g class="silk" fill="none" stroke="#eaf4ff" stroke-linecap="round"><path d="M470 60C462 150 466 250 452 372" stroke-width="1.6"/><path d="M522 148C516 210 520 260 512 318" stroke-width="1"/><path d="M408 100C430 170 470 190 520 170" stroke-width="1"/><path d="M466 190C486 220 500 222 518 218" stroke-width="1"/></g>
+                                        <!-- ground -->
+                                        <path d="M0 404C90 388 150 396 240 394C330 392 400 402 470 396C540 390 590 398 640 388V480H0Z" fill="#0a102c"/>
+                                        <path d="M40 399C120 389 170 396 240 394C330 392 400 402 470 396C520 392 560 394 600 393" fill="none" stroke="#7fb2e6" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                                        <!-- lamp post -->
+                                        <g fill="none" stroke="#0a102c" stroke-width="7" stroke-linecap="round"><path d="M128 398V190C128 140 196 128 206 158"/><path d="M128 214C150 214 160 196 150 184C142 176 132 184 138 192" stroke-width="4"/><path d="M110 398H146" stroke-width="9"/></g>
+                                        <path d="M190 160H222L216 196H196Z" fill="#f4fcff"/><path d="M186 160C192 148 220 148 226 160Z M194 196H218L212 204H200Z" fill="#0a102c"/>
+                                        <!-- bench + knight -->
+                                        <g class="egg" data-egg="bench" role="button" tabindex="0" aria-label="Se reposer sur le banc" data-i18n-label="games.rest">
+                                            <rect x="176" y="262" width="190" height="140" fill="transparent"/>
+                                            <g fill="none" stroke="#0a102c" stroke-linecap="round"><path d="M186 350H356" stroke-width="10"/><path d="M196 350V398M346 350V398" stroke-width="7"/><path d="M192 346C180 300 190 282 206 284C220 286 218 304 206 302M350 346C362 300 352 282 336 284C322 286 324 304 336 302" stroke-width="5"/><path d="M206 296C240 312 302 312 336 296M202 322H340" stroke-width="5"/></g>
+                                            <path d="M190 346H352" stroke="#9ccbf5" stroke-width="2" stroke-linecap="round"/>
+                                            <g class="breathe">
+                                                <path d="M256 318C246 334 242 350 244 362C252 358 256 368 262 360C267 368 274 366 278 359C284 366 290 358 298 362C300 348 296 332 286 318Z" fill="#4a5f86"/>
+                                                <path d="M271 318C268 336 268 350 270 362C274 366 276 362 278 359C284 366 290 358 298 362C300 348 296 332 286 318Z" fill="#2b3b61"/>
+                                                <path transform="translate(271 296) scale(.8)" d="M-29 6C-31-8-27-18-25-24C-41-36-43-60-24-78C-27-66-23-60-19-63C-25-48-18-38-8-34C-3-36 3-36 8-34C18-38 25-48 19-63C23-60 27-66 24-78C43-60 41-36 25-24C27-18 31-8 29 6C26 25 12 32 0 32C-12 32-26 25-29 6Z" fill="#f8fbff"/>
+                                                <path d="M291 277C294 284 296 294 294 301C291 315 281 321 271 322C284 314 290 298 291 277Z" fill="#c3d6ec"/>
+                                                <path d="M256 296C260 292 268 298 267 307C265 314 256 311 255 303ZM286 296C282 292 274 298 275 307C277 314 286 311 287 303Z" fill="#0a102c"/>
+                                            </g>
+                                        </g>
+                                        <!-- visitor in red -->
+                                        <g class="egg" data-egg="needle" role="button" tabindex="0" aria-label="Saluer la visiteuse" data-i18n-label="games.greet">
+                                            <rect x="424" y="282" width="90" height="116" fill="transparent"/>
+                                            <path d="M500 270L504 286V392L500 402L496 392V286Z" fill="#e8f3ff"/><path d="M500 270L504 286V392L500 402Z" fill="#9db9d8"/><circle cx="500" cy="284" r="5" fill="none" stroke="#e8f3ff" stroke-width="2.5"/>
+                                            <path d="M456 376V396M470 376V396" stroke="#0a102c" stroke-width="5" stroke-linecap="round"/>
+                                            <path d="M456 338C446 350 438 368 438 384C450 378 456 388 464 382C472 388 478 378 490 382C488 366 480 350 470 338Z" fill="url(#rd)"/>
+                                            <path d="M447 328C444 318 446 311 449 306C438 296 438 276 451 262C448 278 451 292 460 301C462 300 464 300 466 301C475 292 478 278 475 262C488 276 488 296 477 306C480 311 482 318 479 328C475 338 468 343 463 343C458 343 451 338 447 328Z" fill="#f8fbff"/>
+                                            <path d="M452 322C455 317 461 322 460 329C458 334 452 331 452 322ZM474 322C471 317 465 322 466 329C468 334 474 331 474 322Z" fill="#0a102c"/>
+                                        </g>
+                                        <!-- foreground grass -->
+                                        <path d="M0 480C6 440 2 420 14 400C20 430 22 440 30 452C32 420 42 400 56 392C48 420 54 446 60 480ZM580 480C584 440 592 420 608 402C604 430 608 440 614 448C618 430 628 414 640 408V480Z" fill="#060a1f"/>
+                                        <g class="flies" fill="#eafaff"><circle cx="330" cy="200" r="3"/><circle cx="390" cy="260" r="2.4"/><circle cx="90" cy="300" r="2.6"/><circle cx="300" cy="140" r="2"/><circle cx="556" cy="280" r="2.6"/></g>
+                                    </g>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="games.title">Jeux vidéo</h3>
+                        <p data-i18n="games.text">Les mondes à explorer sans carte, et les boss qu'on recommence vingt fois. Si vous savez à quoi sert ce banc, on va bien s'entendre.</p>
+                        <p class="toast" role="status" aria-live="polite"></p>
+                    </article>
+
+                    <article class="hobby">
+                        <div class="visual japan">
+                            <p class="glyph" lang="ja" aria-hidden="true"><span id="glyph">雲</span></p>
+                            <div>
+                                <p class="reading" aria-live="polite"><span id="reading" lang="ja">くも</span> <b id="romaji" lang="ja-Latn">kumo</b><br><span id="meaning">nuage</span></p>
+                                <div class="words" role="group" aria-label="Choisir un mot" data-i18n-label="jp.pick" lang="ja"></div>
+                            </div>
+                        </div>
+                        <h3 data-i18n="jp.title">Japonais</h3>
+                        <p data-i18n="jp.text">J'apprends le japonais&nbsp;: deux alphabets, des milliers de kanji, et le plaisir de redevenir débutant.</p>
+                    </article>
+                </div>
+
+                <!-- Only in the printed résumé -->
+                <p class="cv-hobbies" data-i18n="cv.hobbies">Course à pied (deux marathons), jeux vidéo, japonais, cinéma, théâtre (sept ans), HomeLab.</p>
+
+                <div class="also">
+                    <h3 data-i18n="also.title">Et aussi</h3>
+                    <ul>
+                        <li data-i18n="also.cinema"><b>Cinéma et musique</b> toujours un film à découvrir, toujours un album en fond.</li>
+                        <li data-i18n="also.theatre"><b>Théâtre</b> sept ans sur les planches, utiles à chaque présentation.</li>
+                        <li data-i18n="also.homelab"><b>HomeLab</b> mon infrastructure à la maison, où j'ai le droit de tout casser.</li>
+                        <li data-i18n="also.blogs"><b>Écriture</b> <a href="https://cloud.antoinedelia.fr/">The Cloud Optimist</a> pour le cloud, <a href="https://blog.antoinedelia.fr">un blog personnel</a> pour le reste.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <section id="contact" class="contact" data-phase="2">
+            <h2 data-i18n="contact.title">On en parle&nbsp;?</h2>
+            <p data-i18n="contact.text">Un projet, un poste, une question sur l'automatisation ou un bon plan pour un prochain marathon&nbsp;: écrivez-moi sur LinkedIn.</p>
+            <p class="actions">
+                <a class="btn" href="https://fr.linkedin.com/in/antoinedelia" target="_blank" rel="noopener" data-i18n="cta.linkedin">Me contacter sur LinkedIn</a>
+                <button class="btn ghost" type="button" data-print data-i18n="cta.cv">Télécharger mon CV</button>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Antoine Delia, Toulouse</p>
+        <p>
+            <a href="https://github.com/antoinedelia" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://fr.linkedin.com/in/antoinedelia" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://stackoverflow.com/users/4141606/antoine-delia?tab=profile" target="_blank" rel="noopener">Stack Overflow</a>
+        </p>
+    </footer>
+</body>
+
+</html>
