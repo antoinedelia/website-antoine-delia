@@ -227,7 +227,7 @@ footer a { display: inline-block; padding-block: 8px; margin-right: 18px; }
     .wrap, .hero, .about, .band, .contact { padding: 0 !important; margin: 0 !important; min-height: 0 !important; max-width: none; background: none !important; color: var(--ink) !important; }
     .band::before, .band::after, .hero::before { display: none !important; }
     h2 { font-size: 12pt; margin: 11pt 0 4pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--ink); break-after: avoid; }
-    .hero { display: grid; grid-template-columns: 1fr 26mm; align-items: center; gap: 0 8mm; overflow: visible; }
+    .hero { height: auto !important; grid-template-rows: auto !important; display: grid; grid-template-columns: 1fr 26mm; align-items: center; gap: 0 8mm; overflow: visible; }
     .hero-text { padding: 0; max-width: none; justify-self: stretch; }
     .hello { display: none; }
     h1 { font-size: 26pt; width: auto; margin: 0 0 2pt; letter-spacing: -.03em; }
