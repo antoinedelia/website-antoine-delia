@@ -8,7 +8,7 @@ locals {
 
 resource "aws_cloudfront_function" "redirect_www" {
   name    = "${replace(var.domain_name, ".", "-")}-redirect-www"
-  comment = "Redirect ${local.www_domain_name} to ${var.domain_name}"
+  comment = "One address per page on ${var.domain_name}, and folder indexes"
   runtime = "cloudfront-js-2.0"
   publish = true
   code = templatefile("${path.module}/functions/redirect-www.js", {

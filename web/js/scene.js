@@ -339,7 +339,6 @@ export async function start(canvas, calm) {
     measure();
     new ResizeObserver(measure).observe(document.body);
     addEventListener('resize', measure);
-    addEventListener('layout', measure);
     addEventListener('scroll', () => { dirty = true; }, { passive: true });
     if (matchMedia('(hover: hover)').matches) {
         addEventListener('pointermove', (e) => { pointer = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; }, { passive: true });

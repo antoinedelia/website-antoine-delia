@@ -13,9 +13,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-english:
+    name: 'Check the English page is up to date'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Compare with the French page and its translations
+        run: node i18n/build.mjs --check
+
   deploy-infra:
     name: 'Plan / deploy AWS infrastructure'
     runs-on: ubuntu-latest
+    needs: check-english
     environment: production
     permissions:
       id-token: write

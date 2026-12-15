@@ -42,8 +42,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top nav a { padding: 10px 13px; border-radius: 22px; text-decoration: none; font-weight: 700; font-size: 1rem; }
 .top nav a:hover { background: #e6eef8; }
 .lang { display: flex; background: #e6eef8; border-radius: 22px; }
-.lang button, .menu { min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 22px; font-weight: 800; font-size: .95rem; }
-.lang [aria-pressed=true] { background: var(--ink); color: #fff; }
+.lang a, .menu { min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 22px; font-weight: 800; font-size: .95rem; }
+.lang a { display: grid; place-items: center; text-decoration: none; }
+.lang [aria-current] { background: var(--ink); color: #fff; }
 .menu { display: none; padding-inline: 16px; background: var(--ink); color: #fff; }
 @media (max-width: 900px) {
     .menu { display: block; }
@@ -54,7 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     .top nav a { padding: 14px 18px; font-size: 1.25rem; }
 }
 @media (max-width: 380px) { .top { --gutter: 16px; padding-left: 14px; } .top .logo { font-size: .9rem; } }
-@media (max-width: 480px) { .logo { font-size: 1rem; } .menu { padding-inline: 12px; } .lang button { min-width: 38px; } }
+@media (max-width: 480px) { .logo { font-size: 1rem; } .menu { padding-inline: 12px; } .lang a { min-width: 38px; } }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
