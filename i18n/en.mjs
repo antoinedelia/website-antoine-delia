@@ -1,9 +1,10 @@
 // The page is written in French. This file holds the English version, keyed by
-// the data-i18n* attributes of index.html. French is read back from the page.
-const en = {
+// the data-i18n* attributes of web/index.html. Run `node i18n/build.mjs` after a change.
+export default {
     'skip': 'Skip to content',
     'meta.title': 'Antoine Delia - Cloud Automation & DevOps Lead',
     'meta.description': 'Antoine Delia, Cloud Automation & DevOps Lead at Airbus in Toulouse, France. Discover my career, my AWS, Python and Terraform skills, and my achievements.',
+    'meta.image': 'Antoine Delia above the clouds',
     'nav.label': 'Main navigation', 'lang.label': 'Language',
     'nav.about': 'About', 'nav.experience': 'Experience', 'nav.interests': 'Hobbies',
 
@@ -78,6 +79,7 @@ const en = {
     'games.rest': 'Rest on the bench', 'games.greet': 'Greet the visitor',
     'jp.title': 'Japanese',
     'jp.text': 'I’m learning Japanese: two alphabets, thousands of kanji, and the joy of being a beginner again.',
+    'jp.meaning': 'cloud',
     'jp.pick': 'Pick a word',
     'cv.hobbies': 'Running (two marathons), video games, Japanese, films, theatre (seven years), HomeLab.',
     'also.title': 'And also',
@@ -89,31 +91,3 @@ const en = {
     'contact.title': 'Shall we talk?',
     'contact.text': 'A project, a role, a question about automation or a tip for the next marathon: write to me on LinkedIn.',
 };
-
-// Attribute holding the key -> what it translates
-const targets = { i18n: 'innerHTML', i18nLabel: 'aria-label', i18nTitle: 'title', i18nAlt: 'alt' };
-const description = document.querySelector('meta[name=description]');
-const fr = { 'meta.title': document.title, 'meta.description': description.content };
-
-function each(callback) {
-    for (const [data, target] of Object.entries(targets)) {
-        const attribute = 'data-' + data.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
-        for (const el of document.querySelectorAll(`[${attribute}]`)) callback(el, el.getAttribute(attribute), target);
-    }
-}
-each((el, key, target) => { fr[key] = target === 'innerHTML' ? el.innerHTML : el.getAttribute(target); });
-
-export let lang = 'fr';
-
-export function setLang(next) {
-    lang = next === 'en' ? 'en' : 'fr';
-    const texts = lang === 'en' ? en : fr;
-    document.documentElement.lang = lang;
-    document.title = texts['meta.title'];
-    description.content = texts['meta.description'];
-    each((el, key, target) => {
-        const text = texts[key] ?? fr[key];
-        if (target === 'innerHTML') el.innerHTML = text;
-        else el.setAttribute(target, text);
-    });
-}

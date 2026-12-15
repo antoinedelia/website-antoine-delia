@@ -50,9 +50,9 @@ jobs:
           cd "previews/$PREVIEW_DIR"
 
           # Keep previews out of search engines
-          sed -i 's#<meta charset="utf-8">#&<meta name="robots" content="noindex">#' ./*.html
+          sed -i 's#<meta charset="utf-8">#&<meta name="robots" content="noindex">#' ./*.html ./en/*.html
           # The preview is not at the root of the domain: adapt absolute paths
-          sed -i -E "s#(href|src|srcset)=\"/([^/])#\1=\"$base/\2#g; s#href=\"/\"#href=\"$base/\"#g" ./*.html
+          sed -i -E "s#(href|src|srcset)=\"/([^/])#\1=\"$base/\2#g; s#href=\"/\"#href=\"$base/\"#g" ./*.html ./en/*.html
           echo "$SHA" > preview-version.txt
 
       - name: Publish

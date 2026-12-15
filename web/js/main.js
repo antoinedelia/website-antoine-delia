@@ -1,36 +1,9 @@
-import { lang, setLang } from './i18n.js';
-
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- Language: French by default, ?lang=en or the last choice ---------- */
-
-const store = {
-    get() { try { return localStorage.getItem('lang'); } catch { return null; } },
-    set(value) { try { localStorage.setItem('lang', value); } catch { /* private mode */ } },
-};
-
-function applyLang(next) {
-    setLang(next);
-    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    showNumbers();
-    showWord();
-    $('.toast').textContent = '';
-    onScroll();
-    dispatchEvent(new Event('layout'));
-}
-
-$('.lang').addEventListener('click', (e) => {
-    const next = e.target.closest('button')?.dataset.lang;
-    if (!next) return;
-    store.set(next);
-    const url = new URL(location.href);
-    if (next === 'en') url.searchParams.set('lang', 'en');
-    else url.searchParams.delete('lang');
-    history.replaceState(null, '', url);
-    applyLang(next);
-});
+// Each language is its own page: / in French, /en/ in English
+const lang = document.documentElement.lang;
 
 /* ---------- Age and years of experience ---------- */
 
@@ -151,8 +124,9 @@ addEventListener('afterprint', () => { document.title = pageTitle; });
 
 /* ---------- Start ---------- */
 
-const asked = new URLSearchParams(location.search).get('lang');
-applyLang(asked ?? store.get() ?? 'fr');
+showNumbers();
+showWord();
+onScroll();
 
 // The 3D sky comes last. Without WebGL the page keeps its plain CSS sky.
 const startSky = () => import('./scene.js')
