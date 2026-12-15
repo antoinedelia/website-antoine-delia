@@ -74,11 +74,12 @@ h1 { font-size: clamp(3.2rem, min(9vw, 17vh), 8.6rem); line-height: .98; letter-
 .gl .portrait { opacity: 0; }
 .gl .hero::before { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 1) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 88px; min-height: max(690px, 100svh); }
+    /* The portrait takes the height left under the text, so the whole face shows on the first screen */
+    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding-top: 88px; height: max(100svh, 680px); min-height: 0; }
     .hero-text { padding: 0; align-self: start; justify-self: start; }
     h1 { font-size: clamp(3rem, min(15.5vw, 12svh), 8rem); }
     .pitch { margin: .4em 0 1em; }
-    .portrait { height: clamp(250px, 46svh, 56vh); margin-top: 12px; }
+    .portrait { height: 100%; min-height: 0; max-height: 62svh; margin-top: 12px; }
     .hero::before { right: 18vw; bottom: 12svh; width: 34svh; }
 }
 @media (orientation: landscape) and (max-height: 600px) {
@@ -153,8 +154,7 @@ h1 { font-size: clamp(3.2rem, min(9vw, 17vh), 8.6rem); line-height: .98; letter-
     .rows > li, .rows > li.job { grid-template-columns: minmax(0, 1fr); }
     .job .who { position: static; }
     .wins { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .wins div { display: flex; align-items: baseline; gap: 14px; }
-    .wins dd { min-width: 3.2ch; }
+    .wins dt { margin-top: 4px; max-width: none; }
 }
 #education { margin-top: clamp(64px, 9vw, 120px); }
 @media (max-width: 820px) { .rows > li { grid-template-columns: minmax(0, 1fr); } .job ul { margin-top: 12px; } }
