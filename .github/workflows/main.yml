@@ -30,7 +30,9 @@ jobs:
     name: 'Plan / deploy AWS infrastructure'
     runs-on: ubuntu-latest
     needs: check-english
-    environment: production
+    # Pull requests stay out of the production environment, as it gives access to
+    # the deploy role. They use a read-only role instead (see the aws-iam repository).
+    environment: ${{ github.event_name != 'pull_request' && 'production' || '' }}
     permissions:
       id-token: write
       contents: read
@@ -55,7 +57,7 @@ jobs:
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@v6
       with:
-        role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+        role-to-assume: ${{ github.event_name == 'pull_request' && secrets.AWS_PLAN_ROLE_ARN || secrets.AWS_DEPLOY_ROLE_ARN }}
         aws-region: ${{ env.AWS_REGION }}
 
     - name: Setup Terraform
@@ -78,7 +80,8 @@ jobs:
 
     - name: Terraform Plan
       working-directory: ./terraform
-      run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+      # The plan role can't write the lock file
+      run: terraform plan -input=false ${{ github.event_name == 'pull_request' && '-lock=false' || '-lock-timeout=5m' }} -out=tfplan
 
     # Only main may change production: pull requests stop after the plan.
     - name: Terraform Apply
@@ -113,7 +116,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy to S3
