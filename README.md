@@ -110,7 +110,7 @@ Sections with a `data-phase` attribute set the time of day. The colours of each 
 <summary><b>Update Three.js</b></summary>
 <br>
 
-`js/vendor/three.min.js` is Three.js 0.187.0 with only the classes that `scene.js` uses. To update it or use another class, list the exports in an `entry.js` (`export { Scene, Mesh, ... } from 'three';`), then run:
+`js/vendor/three.min.js` is Three.js 0.188.0 with only the classes that `scene.js` uses. To update it or use another class, list the exports in an `entry.js` (`export { Scene, Mesh, ... } from 'three';`), then run:
 
 ```sh
 esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=web/js/vendor/three.min.js
