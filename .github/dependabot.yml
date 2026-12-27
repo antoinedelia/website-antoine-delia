@@ -1,0 +1,23 @@
+version: 2
+updates:
+- package-ecosystem: terraform
+  directory: /terraform
+  schedule:
+    interval: weekly
+  # Wait a few days before proposing a new release. Security updates don't wait.
+  cooldown:
+    default-days: 7
+  groups:
+    terraform:
+      patterns: ['*']
+
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+  # Wait a few days before proposing a new release. Security updates don't wait.
+  cooldown:
+    default-days: 7
+  groups:
+    github-actions:
+      patterns: ['*']
