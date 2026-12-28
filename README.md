@@ -58,6 +58,8 @@ flowchart LR
 - **Opening a pull request** publishes a preview (see "View deployment" on the pull request) and shows the Terraform plan. The preview is removed when the pull request is closed.
 - **Merging into `main`** deploys the infrastructure, then the website.
 
+CloudFront is on the [flat-rate Free plan](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html), so a flood of requests adds no CloudFront or WAF charges. Requests that reach S3, such as for missing pages, are still billed by S3. A WAF web ACL in front of the site blocks any address that sends more than 300 requests in 5 minutes.
+
 ## 🗂️ Project structure
 
 ```text
