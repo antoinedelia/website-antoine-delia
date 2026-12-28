@@ -1,11 +1,17 @@
-# The site is on the CloudFront flat-rate Free plan: a fixed price of $0, without
-# overage charges, even under a flood of requests. The plan requires a web ACL.
+# The site is on the CloudFront flat-rate Free plan: CloudFront and WAF cost $0,
+# without overage charges, even under a flood of requests. The plan requires a
+# web ACL.
 resource "aws_wafv2_web_acl" "site" {
   provider = aws.us_east_1
 
   name        = replace(var.domain_name, ".", "-")
   description = "Protects ${var.domain_name}"
   scope       = "CLOUDFRONT"
+
+  # Detach from the distribution before deleting, or removing it deadlocks
+  lifecycle {
+    create_before_destroy = true
+  }
 
   default_action {
     allow {}

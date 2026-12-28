@@ -57,7 +57,7 @@ The www redirect function stays. It belongs to this distribution only, and it st
 
 ## Rollback
 
-Destroying the subscription cancels a Free plan immediately. The cache policy and web ACL can then be reverted.
+Destroying the subscription cancels a Free plan immediately. The cache policy and web ACL can then be reverted: the web ACL is `create_before_destroy`, so it is detached from the distribution before it is deleted. S3 requests are not covered by the plan.
 
 ## Left to the builder
 
