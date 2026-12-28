@@ -4,8 +4,9 @@ terraform {
 
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
-      version = "~>6.0"
+      source = "hashicorp/aws"
+      # Pricing plan subscriptions need 6.69 or later
+      version = ">= 6.69, < 7.0"
     }
   }
 }

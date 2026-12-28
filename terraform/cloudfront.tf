@@ -25,6 +25,11 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
+# Flat-rate plans reject the legacy cache settings
+data "aws_cloudfront_cache_policy" "caching_optimized" {
+  name = "Managed-CachingOptimized"
+}
+
 resource "aws_cloudfront_distribution" "dist" {
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
@@ -32,6 +37,7 @@ resource "aws_cloudfront_distribution" "dist" {
     origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
   enabled             = true
+  web_acl_id          = aws_wafv2_web_acl.site.arn
   default_root_object = "index.html"
 
   restrictions {
@@ -43,21 +49,13 @@ resource "aws_cloudfront_distribution" "dist" {
   aliases = [var.domain_name, local.www_domain_name]
 
   default_cache_behavior {
-    allowed_methods  = ["GET", "HEAD"]
-    cached_methods   = ["GET", "HEAD"]
-    target_origin_id = aws_s3_bucket.site.id
-    forwarded_values {
-      query_string = false
-      cookies {
-        forward = "none"
-      }
-    }
+    allowed_methods            = ["GET", "HEAD"]
+    cached_methods             = ["GET", "HEAD"]
+    target_origin_id           = aws_s3_bucket.site.id
+    cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
     viewer_protocol_policy     = "redirect-to-https"
     response_headers_policy_id = local.security_headers_policy_id
     compress                   = true
-    min_ttl                    = 0
-    default_ttl                = 3600
-    max_ttl                    = 86400
 
     function_association {
       event_type   = "viewer-request"
